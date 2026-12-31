@@ -141,6 +141,9 @@ USE_TZ = True
 # ==============================================
 STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
+STATICFILES_DIRS = [
+    BASE_DIR / "studio" / "static",
+]
 
 MEDIA_URL = "/media/"
 # Media path - local for development, production for deployment

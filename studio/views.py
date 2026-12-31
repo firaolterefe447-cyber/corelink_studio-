@@ -43,7 +43,7 @@ def studio_home(request):
         },
         'services': [{
             'i': s.icon or 'code', 't': s.title, 'd': s.description,
-            'f': s.features, 'star': s.is_featured,
+            'f': s.features, 'star': s.is_featured, 'img': s.get_thumbnail_url(),
         } for s in services],
         'projects': [{
             't': p.title, 'c': p.client_name or 'Client', 'slug': p.slug,
