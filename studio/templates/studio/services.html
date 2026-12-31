@@ -70,16 +70,281 @@ header nav a[aria-current]{color:#fff;border-bottom:2px solid var(--peri)}.hcta{
 <main id="top">
 <section class="hero"><div class="w"><h1>Our services</h1><p>We design and build the technology your business needs to win customers and work faster.</p><a class="btn" href="{% url 'studio_home' %}#contact">Book a Free Call</a></div></section>
 <section id="services"><div class="w">
-{% for service in services %}
-<article class="row"><figure class="shot"><img loading="lazy" onerror="this.remove()" src="{% with k=service.title|lower %}{% if 'integrat' in k or 'api' in k %}{% static 'img/api.png' %}{% elif 'design' in k or 'ux' in k %}{% static 'img/ui_ux.png' %}{% elif 'erp' in k or 'business' in k %}{% static 'img/erp.png' %}{% elif 'mobile' in k %}{% static 'img/mobile_app.png' %}{% elif 'web' in k %}{% static 'img/websites.png' %}{% else %}{% static 'img/custom_software.png' %}{% endif %}{% endwith %}" alt="{{ service.title }}"></figure><div><h3>{{ service.title }}</h3><p>{{ service.description }}</p>{% if service.features %}<ul class="pts">{% for feature in service.features|slice:":3" %}<li>{{ feature }}</li>{% endfor %}</ul>{% endif %}<a class="more" href="{% url 'studio_service_detail' service.slug %}">See how we help</a></div></article>
-{% empty %}
-<article class="row"><figure class="shot"><img loading="lazy" onerror="this.remove()" src="{% static 'img/websites.png' %}" alt="Websites and web platforms"></figure><div><h3>Websites and web platforms</h3><p>Get found, look trustworthy and let customers reach you from any phone.</p><a class="more" href="{% url 'studio_home' %}#contact">Talk to us</a></div></article>
-<article class="row"><figure class="shot"><img loading="lazy" onerror="this.remove()" src="{% static 'img/mobile_app.png' %}" alt="Mobile apps"></figure><div><h3>Mobile apps</h3><p>Keep your business one tap away on iOS and Android.</p><a class="more" href="{% url 'studio_home' %}#contact">Talk to us</a></div></article>
-<article class="row"><figure class="shot"><img loading="lazy" onerror="this.remove()" src="{% static 'img/custom_software.png' %}" alt="Custom software"></figure><div><h3>Custom software</h3><p>Software built around the way your business already works.</p><a class="more" href="{% url 'studio_home' %}#contact">Talk to us</a></div></article>
-<article class="row"><figure class="shot"><img loading="lazy" onerror="this.remove()" src="{% static 'img/erp.png' %}" alt="ERP and business systems"></figure><div><h3>ERP and business systems</h3><p>Follow finance, staff, stock and sales in one place.</p><a class="more" href="{% url 'studio_home' %}#contact">Talk to us</a></div></article>
-<article class="row"><figure class="shot"><img loading="lazy" onerror="this.remove()" src="{% static 'img/ui_ux.png' %}" alt="UI/UX design"></figure><div><h3>UI/UX design</h3><p>Clear, easy screens that help people buy.</p><a class="more" href="{% url 'studio_home' %}#contact">Talk to us</a></div></article>
-<article class="row"><figure class="shot"><img loading="lazy" onerror="this.remove()" src="{% static 'img/api.png' %}" alt="Integrations and APIs"></figure><div><h3>Integrations and APIs</h3><p>Connect payments, SMS and the other services you use.</p><a class="more" href="{% url 'studio_home' %}#contact">Talk to us</a></div></article>
-{% endfor %}
+
+<!-- Websites and Web Platforms -->
+<article class="row"><figure class="shot"><img loading="lazy" onerror="this.remove()" src="{% static 'img/websites.png' %}" alt="Websites and web platforms"></figure><div><h3>Websites and Web Platforms</h3><p>We design and build secure, fast-loading websites and web platforms that help businesses get found, build trust, and convert visitors into customers. From informative company sites to complex web applications, we create digital experiences that work on every device.</p><a class="more" href="{% url 'studio_home' %}#contact">Talk to us</a></div></article>
+
+<section class="alt"><div class="w">
+<h2>Our Website Development Services</h2>
+<p style="max-width:70ch;margin:0 auto 40px">Whether you need a simple business website, an e-commerce platform, or a custom web application, we handle everything from planning and design through development, hosting, and ongoing support.</p>
+
+<h3 style="margin-top:40px">What's Included</h3>
+<div class="g" style="margin-top:24px">
+<div class="card"><h4>Business Websites</h4><p>Professional company websites that showcase your services, tell your story, and make it easy for customers to contact you.</p></div>
+<div class="card"><h4>E-commerce Platforms</h4><p>Online stores with product catalogs, shopping carts, payment integration, and order management.</p></div>
+<div class="card"><h4>Custom Web Applications</h4><p>Web-based software for managing operations, customers, data, and business workflows.</p></div>
+<div class="card"><h4>Landing Pages</h4><p>Focused pages designed for campaigns, product launches, or lead generation with clear calls to action.</p></div>
+</div>
+
+<h3 style="margin-top:48px">Types of Websites We Build</h3>
+<ul class="all" style="margin-top:24px">
+<li><b>Company & Portfolio Sites</b>Professional websites for businesses, organizations, and professionals to showcase work and services.</li>
+<li><b>E-commerce Stores</b>Online shops with product management, payments, shipping, and customer accounts.</li>
+<li><b>Booking & Reservation Systems</b>Platforms for appointments, hotel bookings, event registration, and service scheduling.</li>
+<li><b>Customer Portals</b>Secure login areas where customers can view orders, track shipments, or manage accounts.</li>
+<li><b>Content Platforms</b>Blogs, news sites, and knowledge bases with content management and publishing tools.</li>
+<li><b>Marketplaces</b>Multi-vendor platforms connecting buyers and sellers with commission and payment workflows.</li>
+</ul>
+
+<h3 style="margin-top:48px">Technical Capabilities</h3>
+<ul class="all" style="margin-top:24px">
+<li><b>Responsive Design</b>Websites that work beautifully on phones, tablets, and desktop computers.</li>
+<li><b>Fast Loading</b>Optimized images, caching, and performance tuning for quick page loads.</li>
+<li><b>SEO Ready</b>Structure and metadata designed to help your site rank in search engines.</li>
+<li><b>Payment Integration</b>Connect Chapa, Telebirr, CBE, and other payment providers.</li>
+<li><b>Content Management</b>Easy-to-use admin panels so you can update content without technical help.</li>
+<li><b>Analytics Integration</b>Track visitors, conversions, and user behavior with tools like Google Analytics.</li>
+</ul>
+
+<h3 style="margin-top:48px">Our Process</h3>
+<div class="g" style="margin-top:24px">
+<div class="card"><h4>Discovery</h4><p>We learn about your business, goals, audience, and what success looks like.</p></div>
+<div class="card"><h4>Design</h4><p>We create mockups and prototypes so you can see how the site will look and work.</p></div>
+<div class="card"><h4>Development</h4><p>We build the site with clean code, following best practices for security and performance.</p></div>
+<div class="card"><h4>Testing</h4><p>We check every feature on different devices and browsers before launch.</p></div>
+<div class="card"><h4>Launch</h4><p>We deploy your site, set up hosting, and ensure everything works smoothly.</p></div>
+<div class="card"><h4>Support</h4><p>We provide ongoing maintenance, updates, and support as your business grows.</p></div>
+</div>
+</div></section>
+
+<!-- Mobile Apps -->
+<article class="row"><figure class="shot"><img loading="lazy" onerror="this.remove()" src="{% static 'img/mobile_app.png' %}" alt="Mobile apps"></figure><div><h3>Mobile Apps</h3><p>We plan and build iOS, Android, and cross-platform mobile applications around real user journeys. From product strategy through design, development, testing, and store deployment, we create apps that people want to use and keep on their phones.</p><a class="more" href="{% url 'studio_home' %}#contact">Talk to us</a></div></article>
+
+<section class="alt"><div class="w">
+<h2>Our Mobile App Development Services</h2>
+<p style="max-width:70ch;margin:0 auto 40px">Have an app idea? We turn ideas into reliable, secure, and scalable mobile applications for businesses, startups, and organizations. Our team manages the full lifecycle from requirements and UI/UX design through development, testing, deployment, and ongoing support.</p>
+
+<h3 style="margin-top:40px">What's Included</h3>
+<div class="g" style="margin-top:24px">
+<div class="card"><h4>iOS Development</h4><p>Native iPhone and iPad apps using Swift and SwiftUI for optimal performance on Apple devices.</p></div>
+<div class="card"><h4>Android Development</h4><p>Native Android apps using Kotlin and Jetpack Compose for the full range of Android devices.</p></div>
+<div class="card"><h4>Cross-Platform</h4><p>Flutter and React Native development for shared codebases across iOS and Android.</p></div>
+<div class="card"><h4>Backend Integration</h4><p>API development and integration to connect your app to servers, databases, and services.</p></div>
+</div>
+
+<h3 style="margin-top:48px">Types of Mobile Apps We Build</h3>
+<ul class="all" style="margin-top:24px">
+<li><b>Customer-Facing Apps</b>E-commerce, booking, food delivery, ride-hailing, and service marketplace applications.</li>
+<li><b>Business Tools</b>Inventory management, field service, sales tracking, and employee management apps.</li>
+<li><b>Educational Apps</b>Learning platforms, course delivery, quiz systems, and student management.</li>
+<li><b>Health & Fitness</b>Telemedicine, workout tracking, appointment booking, and health monitoring.</li>
+<li><b>Finance & Fintech</b>Mobile banking, digital wallets, payment processing, and investment tracking.</li>
+<li><b>Social & Communication</b>Messaging, community platforms, social networking, and collaboration tools.</li>
+</ul>
+
+<h3 style="margin-top:48px">Key Features We Implement</h3>
+<ul class="all" style="margin-top:24px">
+<li><b>Payment Integration</b>Chapa, Telebirr, CBE, and other local and international payment providers.</li>
+<li><b>GPS & Location</b>Maps, directions, nearby searches, delivery tracking, and location-based services.</li>
+<li><b>Push Notifications</b>FCM and APNs for timely updates, reminders, and engagement.</li>
+<li><b>Offline Mode</b>Core functionality that works without internet, with sync when connection returns.</li>
+<li><b>Real-Time Features</b>Chat, live tracking, status updates, and instant messaging.</li>
+<li><b>Biometric Auth</b>Fingerprint and face recognition for secure, convenient login.</li>
+</ul>
+
+<h3 style="margin-top:48px">Our Process</h3>
+<div class="g" style="margin-top:24px">
+<div class="card"><h4>Strategy</h4><p>Clarify the user problem, platform choice, priorities, and launch dependencies.</p></div>
+<div class="card"><h4>UI/UX Design</h4><p>Create user flows, wireframes, and interactive prototypes before development.</p></div>
+<div class="card"><h4>Development</h4><p>Build in sprints with regular demos so you can see progress and guide priorities.</p></div>
+<div class="card"><h4>Testing</h4><p>Test on real devices, check edge cases, and ensure performance and security.</p></div>
+<div class="card"><h4>Store Deployment</h4><p>Prepare builds, screenshots, listings, and submit to Google Play and App Store.</p></div>
+<div class="card"><h4>Maintenance</h4><p>Provide bug fixes, updates, compatibility support, and feature enhancements.</p></div>
+</div>
+</div></section>
+
+<!-- Custom Software -->
+<article class="row"><figure class="shot"><img loading="lazy" onerror="this.remove()" src="{% static 'img/custom_software.png' %}" alt="Custom software"></figure><div><h3>Custom Software</h3><p>We design and build software tailored to your business workflows, processes, and operational needs. When off-the-shelf solutions don't fit, we create custom systems that eliminate manual work, reduce errors, and help your team work more efficiently.</p><a class="more" href="{% url 'studio_home' %}#contact">Talk to us</a></div></article>
+
+<section class="alt"><div class="w">
+<h2>Our Custom Software Development Services</h2>
+<p style="max-width:70ch;margin:0 auto 40px">Every business has unique ways of working. We start by understanding where time and money are being lost, then build software that removes repeated tasks, keeps records in order, and scales as you grow.</p>
+
+<h3 style="margin-top:40px">What's Included</h3>
+<div class="g" style="margin-top:24px">
+<div class="card"><h4>Business Analysis</h4><p>Study your current processes, identify bottlenecks, and define software requirements.</p></div>
+<div class="card"><h4>System Design</h4><p>Architecture planning, database design, and technical specification.</p></div>
+<div class="card"><h4>Development</h4><p>Building the software with clean, maintainable code and industry best practices.</p></div>
+<div class="card"><h4>Integration</h4><p>Connecting to existing systems, databases, and third-party services.</p></div>
+</div>
+
+<h3 style="margin-top:48px">Types of Custom Software We Build</h3>
+<ul class="all" style="margin-top:24px">
+<li><b>Management Systems</b>Tools for managing operations, projects, resources, and workflows.</li>
+<li><b>Reporting & Analytics</b>Custom dashboards, reports, and data visualization for business intelligence.</li>
+<li><b>Automation Tools</b>Software that automates repetitive tasks and manual processes.</li>
+<li><b>Customer Portals</b>Self-service systems where customers can manage accounts, orders, and requests.</li>
+<li><b>Internal Tools</b>Admin panels, staff dashboards, and operational control centers.</li>
+<li><b>Data Management</b>Systems for collecting, storing, processing, and analyzing business data.</li>
+</ul>
+
+<h3 style="margin-top:48px">Technical Approach</h3>
+<ul class="all" style="margin-top:24px">
+<li><b>Scalable Architecture</b>Systems designed to grow with your business, not limit it.</li>
+<li><b>Security First</b>Authentication, authorization, encryption, and secure data handling.</li>
+<li><b>Cloud Ready</b>Deployment on AWS, Azure, or local servers based on your needs.</li>
+<li><b>API Design</b>Well-documented APIs for integration with other systems and future expansion.</li>
+<li><b>Performance Optimized</b>Fast response times, efficient queries, and smooth user experience.</li>
+<li><b>Documentation</b>Clear documentation for maintenance, onboarding, and future development.</li>
+</ul>
+
+<h3 style="margin-top:48px">Our Process</h3>
+<div class="g" style="margin-top:24px">
+<div class="card"><h4>Discovery</h4><p>Learn your business, map workflows, and identify pain points.</p></div>
+<div class="card"><h4>Planning</h4><p>Define scope, features, timeline, and technical approach.</p></div>
+<div class="card"><h4>Design</h4><p>Create wireframes, prototypes, and technical specifications.</p></div>
+<div class="card"><h4>Development</h4><p>Build in iterations with regular reviews and feedback loops.</p></div>
+<div class="card"><h4>Testing</h4><p>Quality assurance, user testing, and performance validation.</p></div>
+<div class="card"><h4>Deployment</h4><p>Launch, training, documentation, and handover.</p></div>
+</div>
+</div></section>
+
+<!-- ERP and Business Systems -->
+<article class="row"><figure class="shot"><img loading="lazy" onerror="this.remove()" src="{% static 'img/erp.png' %}" alt="ERP and business systems"></figure><div><h3>ERP and Business Systems</h3><p>We build integrated business management systems that bring finance, inventory, HR, operations, and reporting into one place. Stop managing data in spreadsheets and notebooks—get a clear view of your business with tools designed for how you actually work.</p><a class="more" href="{% url 'studio_home' %}#contact">Talk to us</a></div></article>
+
+<section class="alt"><div class="w">
+<h2>Our ERP and Business System Services</h2>
+<p style="max-width:70ch;margin:0 auto 40px">When sales are in one notebook, stock in another, and salaries in a spreadsheet, it's hard to know how you're really doing. We bring everything together so you can see what came in, what went out, and what needs your attention.</p>
+
+<h3 style="margin-top:40px">What's Included</h3>
+<div class="g" style="margin-top:24px">
+<div class="card"><h4>Finance Management</h4><p>Accounting, invoicing, expense tracking, and financial reporting.</p></div>
+<div class="card"><h4>Inventory Control</h4><p>Stock management, reorder alerts, warehouse tracking, and valuation.</p></div>
+<div class="card"><h4>HR & Payroll</h4><p>Employee records, attendance, leave management, and salary processing.</p></div>
+<div class="card"><h4>Operations</h4><p>Workflow management, approvals, task tracking, and performance monitoring.</p></div>
+</div>
+
+<h3 style="margin-top:48px">Types of Business Systems We Build</h3>
+<ul class="all" style="margin-top:24px">
+<li><b>Small Business ERP</b>Affordable systems for growing businesses with essential management features.</li>
+<li><b>Manufacturing ERP</b>Production planning, material management, quality control, and cost tracking.</li>
+<li><b>Retail Management</b>Point of sale, inventory, customer loyalty, and multi-store operations.</li>
+<li><b>School Management</b>Student records, grades, attendance, fees, and parent communication.</li>
+<li><b>Hospital Management</h4>Patient records, appointments, billing, pharmacy, and laboratory management.</li>
+<li><b>Construction ERP</b>Project tracking, resource allocation, cost management, and progress reporting.</li>
+</ul>
+
+<h3 style="margin-top:48px">Key Capabilities</h3>
+<ul class="all" style="margin-top:24px">
+<li><b>Role-Based Access</b>Different permissions for managers, staff, accountants, and administrators.</li>
+<li><b>Real-Time Dashboards</b>Live views of sales, stock levels, pending tasks, and key metrics.</li>
+<li><b>Automated Reports</b>Scheduled reports for finance, inventory, HR, and operations.</li>
+<li><b>Approval Workflows</b>Multi-level approval processes for purchases, expenses, and decisions.</li>
+<li><b>Audit Trails</b>Complete history of who did what, when, for accountability and compliance.</li>
+<li><b>Data Security</b>Backups, access controls, and secure data handling.</li>
+</ul>
+
+<h3 style="margin-top:48px">Our Process</h3>
+<div class="g" style="margin-top:24px">
+<div class="card"><h4>Business Study</h4><p>Understand your current systems, processes, and pain points.</p></div>
+<div class="card"><h4>System Design</h4><p>Plan modules, workflows, data structure, and integration points.</p></div>
+<div class="card"><h4>Development</h4><p>Build core modules with iterative testing and feedback.</p></div>
+<div class="card"><h4>Data Migration</h4><p>Import existing data, clean and validate records.</p></div>
+<div class="card"><h4>Training</h4><p>Train staff on using the new system effectively.</p></div>
+<div class="card"><h4>Go-Live Support</h4><p>Launch assistance, troubleshooting, and ongoing support.</p></div>
+</div>
+</div></section>
+
+<!-- UI/UX Design -->
+<article class="row"><figure class="shot"><img loading="lazy" onerror="this.remove()" src="{% static 'img/ui_ux.png' %}" alt="UI/UX design"></figure><div><h3>UI/UX Design</h3><p>We design clear, intuitive interfaces that help people complete tasks easily. From user research and wireframes to high-fidelity mockups and interactive prototypes, we ensure your digital products are easy to use and beautiful to look at.</p><a class="more" href="{% url 'studio_home' %}#contact">Talk to us</a></div></article>
+
+<section class="alt"><div class="w">
+<h2>Our UI/UX Design Services</h2>
+<p style="max-width:70ch;margin:0 auto 40px">If buying from you feels confusing, people give up. We make each step clear, from the first look to the final order. You see how it will look and work before we build it, so you can change things early and avoid paying to redo them later.</p>
+
+<h3 style="margin-top:40px">What's Included</h3>
+<div class="g" style="margin-top:24px">
+<div class="card"><h4>User Research</h4><p>Understanding your users, their needs, behaviors, and pain points.</p></div>
+<div class="card"><h4>Wireframing</h4><p>Low-fidelity layouts to structure content and plan user flows.</p></div>
+<div class="card"><h4>Visual Design</h4><p>High-fidelity mockups with colors, typography, and branding.</p></div>
+<div class="card"><h4>Prototyping</h4><p>Interactive prototypes to test interactions and user journeys.</p></div>
+</div>
+
+<h3 style="margin-top:48px">Types of Design We Do</h3>
+<ul class="all" style="margin-top:24px">
+<li><b>Website Design</b>Company websites, landing pages, and marketing sites.</li>
+<li><b>Mobile App Design</b>iOS and Android app interfaces with platform-specific guidelines.</li>
+<li><b>Web Application Design</b>Complex dashboards, admin panels, and SaaS interfaces.</li>
+<li><b>E-commerce Design</b>Product pages, checkout flows, and customer account areas.</li>
+<li><b>Design Systems</b>Reusable components, style guides, and design tokens.</li>
+<li><b>Brand Identity</b>Logos, color palettes, and visual identity systems.</li>
+</ul>
+
+<h3 style="margin-top:48px">Design Principles We Follow</h3>
+<ul class="all" style="margin-top:24px">
+<li><b>User-Centered</b>Design decisions based on user needs and behaviors, not assumptions.</li>
+<li><b>Accessibility</b>Designs that work for users with disabilities and different devices.</li>
+<li><b>Consistency</b>Unified visual language and interaction patterns throughout.</li>
+<li><b>Clarity</b>Clear labels, intuitive navigation, and understandable content.</li>
+<li><b>Performance</b>Designs that translate to fast, efficient code.</li>
+<li><b>Responsive</b>Designs that adapt to different screen sizes and orientations.</li>
+</ul>
+
+<h3 style="margin-top:48px">Our Process</h3>
+<div class="g" style="margin-top:24px">
+<div class="card"><h4>Research</h4><p>Study users, competitors, and business requirements.</p></div>
+<div class="card"><h4>Wireframes</h4><p>Create structural layouts and user flow diagrams.</p></div>
+<div class="card"><h4>Visual Design</h4><p>Apply branding, colors, typography, and visual polish.</p></div>
+<div class="card"><h4>Prototyping</h4><p>Build interactive prototypes for testing and feedback.</p></div>
+<div class="card"><h4>Testing</h4><p>User testing to validate design decisions and identify improvements.</p></div>
+<div class="card"><h4>Handoff</h4><p>Provide design specs, assets, and guidance to developers.</p></div>
+</div>
+</div></section>
+
+<!-- Integrations and APIs -->
+<article class="row"><figure class="shot"><img loading="lazy" onerror="this.remove()" src="{% static 'img/api.png' %}" alt="Integrations and APIs"></figure><div><h3>Integrations and APIs</h3><p>We connect your systems with payments, SMS, banking, government services, and third-party APIs. Make it easy for customers to pay you and hear from you, without your staff copying details from one place to another.</p><a class="more" href="{% url 'studio_home' %}#contact">Talk to us</a></div></article>
+
+<section class="alt"><div class="w">
+<h2>Our Integration and API Services</h2>
+<p style="max-width:70ch;margin:0 auto 40px">We connect your payments, messages, and records, so an order can be paid, noted, and confirmed with much less manual work. From payment gateways to SMS providers, banking systems to government APIs, we make your systems talk to each other.</p>
+
+<h3 style="margin-top:40px">What's Included</h3>
+<div class="g" style="margin-top:24px">
+<div class="card"><h4>Payment Integration</h4><p>Chapa, Telebirr, CBE, and other payment providers with secure checkout.</p></div>
+<div class="card"><h4>SMS & Messaging</h4><p>Notification systems, OTP verification, and customer communication.</p></div>
+<div class="card"><h4>API Development</h4><p>Custom REST and GraphQL APIs for your applications and integrations.</p></div>
+<div class="card"><h4>Third-Party Connectors</h4><p>Integration with banking, government, and business services.</p></div>
+</div>
+
+<h3 style="margin-top:48px">Types of Integrations We Build</h3>
+<ul class="all" style="margin-top:24px">
+<li><b>Payment Gateways</b>Chapa, Telebirr, CBE, Visa, Mastercard, and mobile money.</li>
+<li><b>SMS Providers</b>Notification services, marketing campaigns, and two-factor authentication.</li>
+<li><b>Banking APIs</b>Account verification, transfers, and financial data connections.</li>
+<li><b>Government Services</b>Tax systems, business registration, and compliance reporting.</li>
+<li><b>Shipping & Logistics</b>Delivery tracking, courier integration, and fleet management.</li>
+<li><b>Social Media</b>Facebook, Instagram, Telegram, and social login integration.</li>
+</ul>
+
+<h3 style="margin-top:48px">Technical Capabilities</h3>
+<ul class="all" style="margin-top:24px">
+<li><b>REST APIs</b>Standard RESTful API design and implementation.</li>
+<li><b>GraphQL</b>Flexible query APIs for complex data requirements.</li>
+<li><b>Webhooks</b>Real-time event notifications and data synchronization.</li>
+<li><b>Authentication</b>OAuth, API keys, and secure token management.</li>
+<li><b>Error Handling</b>Robust retry logic, fallback mechanisms, and error recovery.</li>
+<li><b>Rate Limiting</b>Respect provider limits and implement throttling strategies.</li>
+</ul>
+
+<h3 style="margin-top:48px">Our Process</h3>
+<div class="g" style="margin-top:24px">
+<div class="card"><h4>Requirements</h4><p>Understand what systems need to connect and what data must flow.</p></div>
+<div class="card"><h4>API Review</h4><p>Study provider documentation, test endpoints, and plan integration.</p></div>
+<div class="card"><h4>Development</h4><p>Build integration with error handling, logging, and monitoring.</p></div>
+<div class="card"><h4>Testing</h4><p>Test success cases, error scenarios, and edge conditions.</p></div>
+<div class="card"><h4>Deployment</h4><p>Launch integration with monitoring and alerting.</p></div>
+<div class="card"><h4>Maintenance</h4><p>Monitor performance, handle provider changes, and update as needed.</p></div>
+</div>
 </div></section>
 </main>
 <footer><div class="w">

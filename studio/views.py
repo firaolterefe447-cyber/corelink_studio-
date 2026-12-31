@@ -19,7 +19,6 @@ def studio_home(request):
         }
     )
 
-    services = list(Service.objects.filter(is_featured=True)[:6]) or list(Service.objects.all()[:6])
     projects = (list(Project.objects.filter(is_featured=True, status='COMPLETED')[:6])
                 or list(Project.objects.filter(status='COMPLETED')[:6]))
     hero_slides = list(HeroSlide.objects.filter(is_active=True)[:6])
@@ -41,10 +40,6 @@ def studio_home(request):
             'cta_text': page_content.hero_cta_text,
             'cta_link': page_content.hero_cta_link,
         },
-        'services': [{
-            'i': s.icon or 'code', 't': s.title, 'd': s.description,
-            'f': s.features, 'star': s.is_featured, 'img': s.get_thumbnail_url(),
-        } for s in services],
         'projects': [{
             't': p.title, 'c': p.client_name or 'Client', 'slug': p.slug,
             's': p.get_status_display(), 'desc': p.short_description,
@@ -105,7 +100,7 @@ def about(request):
         page_type='ABOUT',
         defaults={
             'hero_title': 'About CoreLink Studio',
-            'hero_subtitle': 'Passionate about building exceptional digital experiences.',
+            'hero_subtitle': 'We are a technology agency building software that helps businesses grow.',
             'hero_cta_text': 'Contact Us',
             'hero_cta_link': '/studio/contact'
         }
@@ -161,11 +156,7 @@ def contact(request):
 
 def services(request):
     """All services listing page"""
-    services = Service.objects.all()
-    
-    context = {
-        'services': services,
-    }
+    context = {}
     return render(request, 'studio/services.html', context)
 
 
